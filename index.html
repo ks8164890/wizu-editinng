@@ -32,7 +32,7 @@ section{padding-block:clamp(72px,10vw,150px);position:relative}
 /* .w waits for a cursor to frame it, .on is being filled in */
 .w{opacity:0}
 .on{animation:wipe .65s cubic-bezier(.3,.7,.2,1)}
-@keyframes wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(-8% -8% -8% -8%)}}
+@keyframes wipe{from{-webkit-mask:linear-gradient(#000 50%,transparent 50%) 0 100%/100% 200% no-repeat;mask:linear-gradient(#000 50%,transparent 50%) 0 100%/100% 200% no-repeat}to{-webkit-mask:linear-gradient(#000 50%,transparent 50%) 0 0/100% 200% no-repeat;mask:linear-gradient(#000 50%,transparent 50%) 0 0/100% 200% no-repeat}}
 .soft.on{animation:soft 1s ease-out}
 @keyframes soft{from{opacity:0;filter:blur(26px) brightness(2.2)}to{opacity:1;filter:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -319,7 +319,7 @@ else{
  const see=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting&&open){see.unobserve(e.target);wait.push(e.target)}}),{rootMargin:'0px 0px -9% 0px',threshold:.05});
  const start=()=>{if(open)return;open=true;$('load').classList.add('off');blocks.forEach(b=>see.observe(b));setTimeout(()=>$('load').remove(),600)};
  $('load').onclick=start;
- document.addEventListener('focusin',e=>{const b=e.target.closest('[data-b]');if(b)fill(b)});
+ document.addEventListener('focusin',e=>{const b=e.target.closest('[data-b]');if(b&&e.target.matches(':focus-visible'))fill(b)});
  if(matchMedia('(hover:hover)').matches){addEventListener('pointermove',e=>mouse={x:e.clientX,y:e.clientY});document.addEventListener('pointerleave',()=>mouse=null)}
  const tag=(c,x,y,t,bg,fg,f=13)=>{c.font=`600 ${f}px "Instrument Sans",sans-serif`;const w=c.measureText(t).width+12;c.fillStyle=bg;c.beginPath();c.roundRect(x,y,w,f+8,4);c.fill();c.fillStyle=fg;c.textBaseline='middle';c.fillText(t,x+6,y+(f+8)/2+.5);return w};
  const park=(a,t)=>{const w=innerWidth,h=innerHeight,g=$('globe').getBoundingClientRect();
