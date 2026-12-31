@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "bash build.sh",
+  "outputDirectory": "dist",
+  "headers": [
+    { "source": "/(videos|posters|fonts)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+  ]
+}
